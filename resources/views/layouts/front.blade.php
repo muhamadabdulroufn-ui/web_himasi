@@ -6,7 +6,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @if ($profiles->logo)
-      <link rel="icon" href="{{ Storage::url($profiles->logo) }}">
+      <link rel="icon" href="{{ asset('storage/' . $profiles->logo) }}?v={{ optional($profiles->updated_at)->timestamp }}">
     @else
       <link rel="icon" type="image/x-icon" href="{{ asset('assets/img/favicon.ico') }}">
     @endif
@@ -156,7 +156,7 @@
                 <div class="row justify-content-start">
                     <div class="col-lg-5 mb-5 mb-lg-0">
                       <h4 class="navbar-brand">SEKILAS</h4>
-                      <p>{{ \Illuminate\Support\Str::words($profiles->description, 35,'...'); }}</p>
+                      <p>{{ \Illuminate\Support\Str::words($profiles->description, 35,'...') }}</p>
                       <div class="col-auto social-icons">
                         <a href="https://www.youtube.com/channel/UCdVxJ2XlvZxsbNrb_zMw7fA" target="_blank"><i class='bx bxl-youtube'></i></a>
                         <a href="https://www.instagram.com/bemfebtd_unusa/" target="_blank"><i class='bx bxl-instagram'></i></a>

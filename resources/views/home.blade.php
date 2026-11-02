@@ -101,7 +101,7 @@
             </div>
         </div>
         <div class="row">
-            @forelse ($agenda as $agenda)    
+            @forelse ($agenda as $agenda)
             <div class="col-md-4 mb-5 mb-lg-0">
                 <div class="card p-3 text-center shadow border-0 h-100">
                     <div class="profile-img-container">
@@ -110,7 +110,7 @@
                         data-name="<?=$agenda->name?>"
                         data-date="<?=\Carbon\Carbon::parse($agenda->date)->format('d F Y')?>"
                         data-description="<?=$agenda->description?>"
-                        data-address="<?=$agenda->address?>"        
+                        data-address="<?=$agenda->address?>"
                       ><span class="bx bxs-show"></span></a>
                     </div>
                 </div>
@@ -135,7 +135,7 @@
             </div>
         </div>
         <div class="row">
-            @forelse ($news as $news)    
+            @forelse ($news as $news)
             <div class="col-md-4 mb-5 mb-lg-0" >
                 <article class="blog-post h-100">
                     <img src="{{ Storage::url($news->image) }}" alt="">
@@ -143,7 +143,7 @@
                     <div class="content">
                         <small>{{ \Carbon\Carbon::parse($news->created_at)->format('d F Y') }}</small>
                         <h5><a href="{{ url('artikel', $news->slug) }}">{{ $news->title }}</a></h5>
-                        <p>{!! \Illuminate\Support\Str::words($news->description, 30,'...'); !!}</p>
+                        <p>{!! \Illuminate\Support\Str::words($news->description, 30,'...') !!}</p>
                     </div>
                 </article>
             </div>
@@ -186,7 +186,7 @@
         $('#date').text(date)
         $('#description').text(description)
         $('#address').text(address)
-        
+
       })
     })
     </script>

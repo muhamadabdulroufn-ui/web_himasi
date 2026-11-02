@@ -40,4 +40,9 @@ class Agenda extends Model
     {
         return $value ?? $this->attributes['image'] ?? null;
     }
+
+    public function panitia(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(MemberDivisi::class, 'agenda_panitia', 'agenda_id', 'member_divisi_id');
+    }
 }

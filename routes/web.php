@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AgendaController;
+use App\Http\Controllers\Admin\AgendaAttendanceController;
 use App\Http\Controllers\Admin\CommentController;
 use App\Http\Controllers\Admin\ProfilesController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -67,6 +68,11 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'checkRole:admin']],
   Route::resource('/kategori-berita', NewsCategoryController::class);
   Route::resource('/berita', NewsController::class);
   Route::resource('/galeri', GalleryController::class);
+  Route::get('/agenda/{agenda}/absensi', [AgendaAttendanceController::class, 'index'])->name('agenda.attendance.index');
+  Route::put('/agenda/{agenda}/absensi/panitia', [AgendaAttendanceController::class, 'updateCommittee'])->name('agenda.attendance.committee.update');
+  Route::patch('/agenda/{agenda}/absensi/{attendance}', [AgendaAttendanceController::class, 'update'])->name('agenda.attendance.update');
+  Route::get('/agenda/{agenda}/absensi/export', [AgendaAttendanceController::class, 'export'])->name('agenda.attendance.export');
+  Route::get('/agenda/{agenda}/absensi/pdf', [AgendaAttendanceController::class, 'print'])->name('agenda.attendance.print');
   Route::resource('/agenda', AgendaController::class);
   Route::resource('/users', UserController::class);
 

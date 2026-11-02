@@ -16,7 +16,7 @@
 <div class="content my-5">
   <div class="container">
     <div class="row">
-      @forelse ($news as $news)    
+      @forelse ($news as $news)
       <div class="col-md-4 mb-5 mb-lg-0 mt-4">
           <article class="blog-post h-100">
               <img src="{{ Storage::url($news->image) }}" alt="">
@@ -24,7 +24,7 @@
               <div class="content">
                   <small>{{ \Carbon\Carbon::parse($news->created_at)->format('d F Y') }}</small>
                   <h5><a href="{{ url('artikel', $news->slug) }}">{{ $news->title }}</a></h5>
-                  <p>{!! \Illuminate\Support\Str::words($news->description, 30,'...'); !!}</p>
+                  <p>{!! \Illuminate\Support\Str::words($news->description, 30,'...') !!}</p>
               </div>
           </article>
       </div>

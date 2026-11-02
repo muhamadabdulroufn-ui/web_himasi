@@ -46,7 +46,7 @@ class DetailGalleryController extends Controller
 
         $data = $request->all();
 
-        $data['galeri_id'] = $id;
+        $data[DetailGallery::galleryForeignKey()] = $id;
 
         if ($request->file('image')) {
             $data['image'] = $request->file('image')->store(

@@ -34,9 +34,12 @@ class HomeBackgroundController extends Controller
     public function update(Request $request)
     {
         $data = $request->validate([
-            'home_background_1' => 'nullable|image|max:10240',
-            'home_background_2' => 'nullable|image|max:10240',
-            'home_background_3' => 'nullable|image|max:10240',
+            'home_background_1' => 'nullable|mimes:jpg,jpeg,png,gif,bmp,webp,avif|max:10240',
+            'home_background_2' => 'nullable|mimes:jpg,jpeg,png,gif,bmp,webp,avif|max:10240',
+            'home_background_3' => 'nullable|mimes:jpg,jpeg,png,gif,bmp,webp,avif|max:10240',
+        ], [
+            '*.mimes' => 'Foto harus berformat JPG, JPEG, PNG, GIF, BMP, WebP, atau AVIF. Foto HEIC/HEIF dikonversi ke JPEG sebelum diunggah.',
+            '*.max' => 'Ukuran setiap foto maksimal 10 MB.',
         ]);
 
         $profile = Profiles::findOrFail(1);

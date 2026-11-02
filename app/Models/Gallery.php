@@ -23,6 +23,6 @@ class Gallery extends Model
 
     public function detail_galeri(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
-        return $this->hasMany(DetailGallery::class, 'galeri_id');
+        return $this->hasMany(DetailGallery::class, DetailGallery::galleryForeignKey());
     }
 }

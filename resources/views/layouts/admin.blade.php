@@ -5,7 +5,7 @@
   <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
   <title>@yield('title') | HIMASI UNUSA</title>
   @if ($profiles->logo)
-    <link rel="icon" href="{{ Storage::url($profiles->logo) }}">
+    <link rel="icon" href="{{ asset('storage/' . $profiles->logo) }}?v={{ optional($profiles->updated_at)->timestamp }}">
   @else
     <link rel="icon" type="image/x-icon" href="{{ asset('assets/img/favicon.ico') }}">
   @endif

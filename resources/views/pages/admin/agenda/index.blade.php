@@ -6,7 +6,7 @@
 <div class="main-content">
   <section class="section">
     <div class="section-header">
-      <h1>Agenda</h1>
+      <h1>Kegiatan</h1>
     </div>
     <div class="row">
       <div class="col">
@@ -40,6 +40,9 @@
                 <td>{{ $data->address }}</td>
                 <td>{{ \Carbon\Carbon::parse($data->date)->format('d/m/Y') }}</td>
                 <td class="d-flex">
+                  <a href="{{ route('agenda.attendance.index', $data->id) }}" class="btn btn-sm btn-info mr-2" title="Absensi">
+                    <i class="fas fa-clipboard-check"></i>
+                  </a>
                   <a href="{{ route('agenda.edit', $data->id) }} " class="btn btn-sm btn-warning mr-2" data-toggle="tooltip" data-placement="bottom" title="Edit">
                     <i class="fa fa-pencil-alt" ></i>
                   </a>
@@ -48,7 +51,7 @@
                     <input name="_method" type="hidden" value="DELETE">
                     <button type="submit" class="btn btn-xs btn-danger btn-flat show-alert-delete-box btn-sm" data-toggle="tooltip" data-placement="bottom" title='Delete'><i class="fas fa-trash"></i></button>
                   </form>
-                
+
                 </td>
                 </tr>
                 @empty
@@ -114,7 +117,7 @@
       //get the pie chart canvas
       var cData = JSON.parse(`<?php echo $chart; ?>`);
       var ctx = $("#pie-chart");
- 
+
       //pie chart data
       var data = {
         labels: cData.categories,
@@ -134,7 +137,7 @@
           }
         ]
       };
- 
+
       //options
       var options = {
         responsive: true,
@@ -168,14 +171,14 @@
           }
         }
       };
- 
+
       //create Pie Chart class object
       var chart1 = new Chart(ctx, {
         type: "pie",
         data: data,
         options: options
       });
- 
+
   });
   </script>
 @endpush

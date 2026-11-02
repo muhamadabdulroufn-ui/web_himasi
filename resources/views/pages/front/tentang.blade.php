@@ -2,6 +2,24 @@
 
 @section('title', 'Tentang')
 
+@push('addon-style')
+<style>
+  .about-vision,
+  .about-mission li {
+    text-align: justify;
+  }
+
+  .about-mission {
+    padding-left: 1.5rem;
+    text-align: left;
+  }
+
+  .about-mission li {
+    padding-left: 0.35rem;
+  }
+</style>
+@endpush
+
 @section('content')
 <div class="" style="background-image: url({{ URL::asset('assets/img/bg-banner.jpg') }}), linear-gradient(rgba(44, 70, 79, 0.9), rgba(44, 70, 79, 0.9)) ; background-size: cover; background-repeat: no-repeat; background-position: center; background-blend-mode: overlay;">
   <div class="container">
@@ -27,11 +45,17 @@
           <div class="row mt-4 mb-4">
             <div class="col-md-6">
               <h4>VISI</h4>
-              <p>{{ $profiles->vision }}</p>
+              <p class="about-vision">{{ $profiles->vision }}</p>
             </div>
             <div class="col-md-6">
               <h4>MISI</h4>
-              <p>{{ $profiles->mission }}</p>
+              <ol class="about-mission">
+                @foreach (preg_split('/\r\n|\r|\n/', trim($profiles->mission)) as $mission)
+                  @if (trim($mission) !== '')
+                    <li class="mb-2">{{ trim($mission) }}</li>
+                  @endif
+                @endforeach
+              </ol>
             </div>
           </div>
           <h4>FILOSOFI LOGO {{ $profiles->name }}</h4>
