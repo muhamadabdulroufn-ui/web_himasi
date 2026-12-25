@@ -36,6 +36,9 @@
                   <option value="admin">Admin</option>
                   <option value="pembina">Pembina</option>
                   <option value="pengurus">Pengurus</option>
+                  <option value="bendahara">Bendahara</option>
+                  <option value="humas">Humas</option>
+                  <option value="koordinator">Koordinator</option>
                 </select>
               </div>
             </div>

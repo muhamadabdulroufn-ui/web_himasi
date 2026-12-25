@@ -4,6 +4,7 @@
 @section('content')
 <!-- Main Content -->
 <!-- Modal -->
+@if (in_array(Auth::user()->role, ['admin', 'koordinator']))
 <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
@@ -33,6 +34,7 @@
     </div>
   </div>
 </div>
+@endif
 <div class="main-content">
   <section class="section">
     <div class="section-header">
@@ -74,11 +76,13 @@
         <div class="card">
           <div class="card-header">
             <h4>Komentar</h4>
+            @if (in_array(Auth::user()->role, ['admin', 'koordinator']))
             <div class="card-header-action">
               <button type="button" class="btn btn-info" data-toggle="modal" data-target="#exampleModal">
                 Tambah Komentar
               </button>
             </div>
+            @endif
           </div>
           <div class="card-body">
             <ul class="list-unstyled list-unstyled-border">

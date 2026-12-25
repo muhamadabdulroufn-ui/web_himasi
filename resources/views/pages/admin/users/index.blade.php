@@ -41,6 +41,12 @@
                     <span class="badge badge-warning">Pembina</span>
                   @elseif ($user->role == 'pengurus')
                     <span class="badge badge-info">Pengurus</span>
+                  @elseif ($user->role == 'bendahara')
+                    <span class="badge badge-primary">Bendahara</span>
+                  @elseif ($user->role == 'humas')
+                    <span class="badge badge-info">Humas</span>
+                  @elseif ($user->role == 'koordinator')
+                    <span class="badge badge-primary">Koordinator</span>
                   @endif
                 </td>
                 <td class="d-flex">

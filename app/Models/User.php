@@ -42,4 +42,14 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    public function cashPayments()
+    {
+        return $this->hasMany(CashPayment::class);
+    }
+
+    public function recordedCashPayments()
+    {
+        return $this->hasMany(CashPayment::class, 'recorded_by');
+    }
 }

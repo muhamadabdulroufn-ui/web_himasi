@@ -51,6 +51,14 @@
       line-height: 1.4;
     }
 
+    /* Styling untuk judul laporan agar rata tengah */
+    .report-title {
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      margin: 20px 0 15px 0;
+    }
+
     .report-info {
       margin: 18px 0;
     }
@@ -152,9 +160,9 @@
     <div>
       <h1>HIMPUNAN MAHASISWA SISTEM INFORMASI</h1>
       <h2>Universitas Nahdlatul Ulama Surabaya</h2>
-      @if ($profiles && $profiles->address)
-        <p>{{ $profiles->address }}</p>
-      @endif
+      <p>Kampus A : Jalan SMEA 57 Surabaya (031) 8291920, Fax. 031 - 8298582</p>
+      <p>Kampus B : RS. Islam Jemursari , jalan Jemursari 51-57 Surabaya</p>
+      <p>Kampus C :  Jl. Tenggilis Utara No.14, Tenggilis Mejoyo, Kec. Tenggilis Mejoyo, Surabaya, Jawa Timur 60292</p>
       @if ($profiles && $profiles->email)
         <p>Email: {{ $profiles->email }}</p>
       @endif
@@ -162,12 +170,12 @@
     <span></span>
   </header>
 
-  <h2>Laporan Absensi Kegiatan</h2>
+  <h2 class="report-title">Laporan Absensi Kegiatan</h2>
+
   <div class="report-info">
     <p><strong>Agenda Kegiatan:</strong> {{ $agenda->title }}</p>
     <p><strong>Lokasi:</strong> {{ $agenda->location }}</p>
     <p><strong>Tanggal Kegiatan:</strong> {{ \Carbon\Carbon::parse($agenda->date_start)->format('d/m/Y') }}</p>
-    <p><strong>Orientasi PDF:</strong> {{ $orientation === 'portrait' ? 'Potret' : 'Lanskap' }}</p>
   </div>
 
   <div class="actions">

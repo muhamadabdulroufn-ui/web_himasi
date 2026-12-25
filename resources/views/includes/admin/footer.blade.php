@@ -3,6 +3,6 @@
     &copy; Copyright {{ $profiles->name }} {{ now()->year }} <div class="bullet"></div> All Rights Reserved
   </div>
   <div class="footer-right">
-    V.1.2
+    V.3.2
   </div>
 </footer>

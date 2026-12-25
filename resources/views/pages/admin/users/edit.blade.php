@@ -37,6 +37,9 @@
                   <option value="admin" {{ $data->role == 'admin' ? 'selected' : '' }}>Admin</option>
                   <option value="pembina" {{ $data->role == 'pembina' ? 'selected' : '' }}>Pembina</option>
                   <option value="pengurus" {{ $data->role == 'pengurus' ? 'selected' : '' }}>Pengurus</option>
+                  <option value="bendahara" {{ $data->role == 'bendahara' ? 'selected' : '' }}>Bendahara</option>
+                  <option value="humas" {{ $data->role == 'humas' ? 'selected' : '' }}>Humas</option>
+                  <option value="koordinator" {{ $data->role == 'koordinator' ? 'selected' : '' }}>Koordinator</option>
                 </select>
               </div>
             </div> 

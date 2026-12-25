@@ -10,8 +10,10 @@
     </div>
     <div class="row">
       <div class="col">
-        @if (Auth::user()->role != 'pembina')  
+        @if (in_array(Auth::user()->role, ['admin', 'koordinator']))
         <a href="{{ route('program-kerja.create')}}" class="btn btn-icon icon-left btn-primary mb-4"><i class="fas fa-plus"></i>Tambah Program Kerja</a>
+        @endif
+        @if (in_array(Auth::user()->role, ['admin', 'bendahara']))
         <a href="{{ route('periode.index')}}" class="btn btn-icon icon-left btn-primary mb-4"><i class="fas fa-box"></i>Periode</a>
         @endif
       </div>
@@ -79,7 +81,7 @@
                   <a href="{{ route('program-kerja.show', $data->id) }} " class="btn btn-sm btn-primary mr-2" data-toggle="tooltip" data-placement="bottom" title="Detail">
                     <i class="fa fa-eye" ></i>
                   </a>
-                  @if (Auth::user()->role == 'admin' || Auth::user()->role == 'pengurus')
+                  @if (in_array(Auth::user()->role, ['admin', 'koordinator']))
                   <a href="{{ route('program-kerja.edit', $data->id) }} " class="btn btn-sm btn-warning mr-2" data-toggle="tooltip" data-placement="bottom" title="Edit">
                     <i class="fa fa-pencil-alt" ></i>
                   </a>

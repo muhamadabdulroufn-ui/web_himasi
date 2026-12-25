@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AgendaController;
 use App\Http\Controllers\Admin\AgendaAttendanceController;
 use App\Http\Controllers\Admin\CommentController;
+use App\Http\Controllers\Admin\CashPaymentController;
 use App\Http\Controllers\Admin\ProfilesController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DetailGalleryController;
@@ -52,11 +53,39 @@ Route::group([], function () {
 });
 
 // route for admin
-Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'checkRole:admin,pembina,pengurus']], function () {
-  Route::get('/dashboard', [DashboardController::class, 'index']);
-  Route::resource('/program-kerja', ProkerController::class);
-  Route::resource('/periode', PeriodeController::class);
+Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'checkRole:admin,pembina,pengurus,bendahara,humas,koordinator']], function () {
+  Route::get('/program-kerja', [ProkerController::class, 'index'])->name('program-kerja.index');
+});
+Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'checkRole:admin,koordinator']], function () {
+  Route::resource('/program-kerja', ProkerController::class)->except(['index', 'show']);
   Route::post('/comment/{id}', [CommentController::class, 'store'])->name('addComment');
+});
+Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'checkRole:admin,bendahara']], function () {
+  Route::resource('/periode', PeriodeController::class);
+});
+Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'checkRole:admin,pembina,pengurus,bendahara,humas,koordinator']], function () {
+  Route::get('/program-kerja/{program_kerja}', [ProkerController::class, 'show'])->name('program-kerja.show');
+});
+Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'checkRole:admin,bendahara']], function () {
+  Route::get('/dashboard', [DashboardController::class, 'index']);
+});
+Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'checkRole:admin,pengurus,bendahara,humas,koordinator']], function () {
+  Route::get('/kas-pengurus', [CashPaymentController::class, 'index'])->name('kas-pengurus.index');
+  Route::get('/kas-pengurus/create', [CashPaymentController::class, 'create'])
+    ->middleware('checkRole:admin,bendahara')
+    ->name('kas-pengurus.create');
+  Route::post('/kas-pengurus', [CashPaymentController::class, 'store'])
+    ->middleware('checkRole:admin,bendahara')
+    ->name('kas-pengurus.store');
+  Route::get('/kas-pengurus/{id}/edit', [CashPaymentController::class, 'edit'])
+    ->middleware('checkRole:admin,bendahara')
+    ->name('kas-pengurus.edit');
+  Route::put('/kas-pengurus/{id}', [CashPaymentController::class, 'update'])
+    ->middleware('checkRole:admin,bendahara')
+    ->name('kas-pengurus.update');
+  Route::delete('/kas-pengurus/{id}', [CashPaymentController::class, 'destroy'])
+    ->middleware('checkRole:admin,bendahara')
+    ->name('kas-pengurus.destroy');
 });
 Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'checkRole:admin']], function () {
   Route::get('/home-background', [HomeBackgroundController::class, 'index'])->name('home-background.index');
@@ -66,7 +95,6 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'checkRole:admin']],
   Route::resource('/divisi', DivisiController::class);
   Route::resource('/member-divisi', MemberDivisiController::class);
   Route::resource('/kategori-berita', NewsCategoryController::class);
-  Route::resource('/berita', NewsController::class);
   Route::resource('/galeri', GalleryController::class);
   Route::get('/agenda/{agenda}/absensi', [AgendaAttendanceController::class, 'index'])->name('agenda.attendance.index');
   Route::put('/agenda/{agenda}/absensi/panitia', [AgendaAttendanceController::class, 'updateCommittee'])->name('agenda.attendance.committee.update');
@@ -83,4 +111,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'checkRole:admin']],
   Route::get('/detail-galeri/{id}/{galeri_id}/edit', [DetailGalleryController::class, 'edit']);
   Route::put('/detail-galeri/{id}/{galeri_id}/edit', [DetailGalleryController::class, 'update']);
   Route::delete('/detail-galeri/{id}/{galeri_id}', [DetailGalleryController::class, 'destroy']);
+});
+Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'checkRole:admin,humas']], function () {
+  Route::resource('/berita', NewsController::class);
 });

@@ -59,6 +59,17 @@ class LoginController extends Controller
      */
     protected $redirectTo = RouteServiceProvider::HOME;
 
+    protected function redirectTo()
+    {
+        if (auth()->user()->role === 'humas') {
+            return route('berita.index');
+        }
+
+        return in_array(auth()->user()->role, ['pembina', 'pengurus', 'koordinator'])
+            ? route('program-kerja.index')
+            : $this->redirectTo;
+    }
+
     /**
      * Create a new controller instance.
      *

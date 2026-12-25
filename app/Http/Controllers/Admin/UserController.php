@@ -25,6 +25,10 @@ class UserController extends Controller
 
     public function store(Request $request)
     {
+        $request->validate([
+            'role' => 'required|in:admin,pembina,pengurus,bendahara,humas,koordinator',
+        ]);
+
         $data = $request->all();
 
         User::create([
@@ -47,6 +51,9 @@ class UserController extends Controller
 
     public function update(Request $request, $id)
     {
+        $request->validate([
+            'role' => 'required|in:admin,pembina,pengurus,bendahara,humas,koordinator',
+        ]);
 
         $users = User::findOrFail($id);
 
