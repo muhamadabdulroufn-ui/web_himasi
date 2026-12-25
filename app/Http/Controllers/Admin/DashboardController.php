@@ -17,9 +17,9 @@ class DashboardController extends Controller
     {
 
 
-        $prokerPending  = Proker::where('status', '=', 'belum_terlaksana')->count();
-        $prokerProcess  = Proker::where('status', '=', 'proses')->count();
-        $prokerSuccess  = Proker::where('status', '=', 'terlaksana')->count();
+        $prokerPending  = Proker::whereIn('status', ['belum_terlaksana', 'Plan'])->count();
+        $prokerProcess  = Proker::whereIn('status', ['proses', 'On Progress'])->count();
+        $prokerSuccess  = Proker::whereIn('status', ['terlaksana', 'Done'])->count();
 
         $totalKegiatan  = Agenda::count();
         $divisi         = Divisi::count();
